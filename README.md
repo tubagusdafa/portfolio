@@ -1,36 +1,33 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# tebe.dev — Personal Engineering Portfolio & CMS
 
-## Getting Started
+Personal developer portfolio and PostgreSQL-backed Markdown CMS for **Tubagus Dafa Izza Fariz** (Computer Engineering, DTE FTUI), live at **[https://tebe.dev](https://tebe.dev)**.
 
-First, run the development server:
+## Overview
+
+- **Public Showcase (`/` & `/projects/[slug]`):** Dynamic 2-column project gallery with live iframe embeds, video/image case studies, and Markdown writeups.
+- **Admin CMS (`/admin`):** Authenticated project management interface (NextAuth) supporting full CRUD, Markdown editing (`@uiw/react-md-editor`), and media uploads via Vercel Blob (`@vercel/blob`).
+- **Contact & Scheduling (`/contact`):** Formspree proposal intake form alongside an embedded Cal.com scheduling widget.
+
+## Tech Stack
+
+- **Framework:** Next.js 16 (App Router, Server Actions), React 19 + React Compiler, TypeScript 5
+- **Styling & Motion:** Tailwind CSS v4, GSAP (`@gsap/react`), Framer Motion, OGL WebGL shader backdrop
+- **Database & Storage:** Neon PostgreSQL via Prisma 7 (`@prisma/adapter-pg`, `pg`), Vercel Blob
+- **Authentication & Hosting:** NextAuth v4, deployed on Vercel
+
+## Local Development
 
 ```bash
+npm install
+npx prisma generate
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Configure `DATABASE_URL`, NextAuth secrets, and `BLOB_READ_WRITE_TOKEN` in `.env` before running locally.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Related Flagship Repositories
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **[SIGAP](https://sigap.help)** — Production AI-in-the-loop civic complaint platform (Fastify, Next.js, PostgreSQL/PostGIS, Kimi/Jev AI worker; private team repo).
+- **[TARS](https://github.com/tubagusdafa/tars)** — Python streaming LLM CLI chatbot with offline `mlx-whisper` STT and 26 unit tests.
+- **[Rimula Agents](https://github.com/davidalexander24/rimula-agents)** — Top 10/78 UI Hackathon 2026 skincare formulation RAG & local Qwen3 copilot.
+- **[Prime Capital Ledger](https://github.com/davidalexander24/Prime-Capital-Ledger)** — Full-stack investment ledger with automated PDF statement ingestion and Upstash Redis caching.
